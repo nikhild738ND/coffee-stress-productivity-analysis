@@ -1,0 +1,92 @@
+---
+title: "linear and logistic regression project"
+author: "NIKHIL and MANISH"
+format: pdf
+editor: visual
+---
+
+---
+title: "Regression Analysis of Productivity"
+author: "Your Name"
+format: html
+---
+
+# Title Page
+
+**Project Title:** Regression Analysis of Productivity\
+**Course:** STAT 632\
+**Date:** May 2025\
+**Author:** Your Name
+
+# Introduction
+
+The goal of this project is to analyze how different lifestyle factors affect an individual's productivity. We use multiple linear regression to model `productivity_score` based on predictors such as age, sleep, stress, and coffee consumption.
+
+# Data Description
+
+The dataset includes 200 observations and 8 variables related to lifestyle and productivity. It was provided for academic use in STAT 632. Key variables include:
+
+-   `productivity_score`: Overall productivity score (response variable)
+-   `age`: Age of individual
+-   `hours_of_sleep`: Average sleep per night
+-   `stress_level`: Self-rated stress level
+-   `cups_of_coffee`: Number of coffee cups per day
+
+```{r}
+# Load necessary libraries
+library(tidyverse)
+library(ggplot2)
+
+# Load data
+coffee <- read.csv("coffeee.csv")
+
+# Show structure and summary
+str(coffee)
+summary(coffee)
+```
+
+# Exploratory Data Visualization
+
+```{r}
+# Histogram of productivity_score
+ggplot(coffee, aes(x = Productivity_Score)) +
+  geom_histogram(binwidth = 2, , color = "navy") +
+  labs(title = "Figure 1: Distribution of Productivity Scores", x = "Productivity_Score")
+```
+
+```{r}
+# Boxplot of cups_of_coffee
+ggplot(coffee, aes(x = "", y = Cups_of_Coffee)) +
+  geom_boxplot(fill = "lightgreen") +
+  labs(title = "Figure 2: Distribution of Coffee Consumption", y = "Cups of Coffee")
+```
+
+# Methods and Model Fitting
+
+We fit a multiple linear regression model using `productivity_score` as the response.
+
+```{r}
+# Fit the regression model
+model <- lm(Productivity_Score ~ Age + Hours_of_Sleep + Stress_Level + Cups_of_Coffee, data = coffee)
+
+# Show model summary
+summary(model)
+```
+
+**Explanation:**\
+The summary shows how each factor contributes to predicting productivity. Coefficients with low p-values (typically \< 0.05) are considered significant.
+
+# Model Diagnostics
+
+```{r}
+# Diagnostic plots
+par(mfrow = c(2, 2))
+plot(model)
+```
+
+**Explanation:**\
+Diagnostic plots help check model assumptions such as linearity, normality of residuals, and outliers.
+
+# Conclusion
+
+This regression analysis suggests that variables like `hours_of_sleep` and `stress_level` may significantly affect productivity. Further analysis can consider interaction effects or apply machine learning techniques.
